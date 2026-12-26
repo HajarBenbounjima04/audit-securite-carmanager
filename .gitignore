@@ -1,0 +1,15 @@
+# Backend (Maven)
+target/
+*.class
+
+# Frontend (Node)
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+server.log
+*.log
