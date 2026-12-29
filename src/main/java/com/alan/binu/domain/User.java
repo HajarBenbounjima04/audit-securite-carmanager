@@ -2,9 +2,12 @@ package com.alan.binu.domain;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 
 @Entity
 public class User {
@@ -22,6 +25,10 @@ public class User {
     @Column(nullable = false)
     private String role;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id")
+    private Owner owner;
+
     public User() {
     }
     
@@ -30,6 +37,11 @@ public class User {
     this.username = username;
     this.password = password;
     this.role = role;
+  }
+
+  public User(String username, String password, String role, Owner owner) {
+    this(username, password, role);
+    this.owner = owner;
   }
   
   public Long getId() {
@@ -63,4 +75,12 @@ public class User {
 	  public void setRole(String role) {
 	    this.role = role;
 	  }
+
+      public Owner getOwner() {
+          return owner;
+      }
+
+      public void setOwner(Owner owner) {
+          this.owner = owner;
+      }
 	}

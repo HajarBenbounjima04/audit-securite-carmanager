@@ -3,6 +3,7 @@ package com.alan.binu;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
@@ -42,7 +43,8 @@ public class CardatabaseApplication {
 
 			// Mots de passe forts (politique : majuscule, minuscule, chiffre, symbole, 14+ caractères)
 			// Hash générés avec BCryptPasswordEncoder(12) — coût renforcé par rapport à l'original (coût 4)
-			urepository.save(new User("user", "$2a$12$XDzy6CiTAywOI70hEfZxweoCA1mkrQ5usgDMSMELSC79WysCzwTJ6", "USER"));
+			urepository.save(new User("user", "$2a$12$XDzy6CiTAywOI70hEfZxweoCA1mkrQ5usgDMSMELSC79WysCzwTJ6", "USER", owner1));
+			urepository.save(new User("user2", new BCryptPasswordEncoder(12).encode("user2Pass!"), "USER", owner2));
 			urepository.save(new User("admin", "$2a$12$uKh57lQIB8iIH6sH/uXr1ugVR3YpI9iZOQ3OQ5AetgogNp6eGB.py", "ADMIN"));
 		};
 	}	

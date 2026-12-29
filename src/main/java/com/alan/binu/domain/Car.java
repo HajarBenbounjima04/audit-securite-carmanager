@@ -7,14 +7,33 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.validation.constraints.Max;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Size;
 
 @Entity
 public class Car {
 	@Id
 	@GeneratedValue(strategy=GenerationType.AUTO)
 	private long id;
-	private String brand, model, color, registerNumber;
-	private int year, price;
+	@NotBlank
+	@Size(max = 100)
+	private String brand;
+	@NotBlank
+	@Size(max = 100)
+	private String model;
+	@NotBlank
+	@Size(max = 100)
+	private String color;
+	@NotBlank
+	@Size(max = 100)
+	private String registerNumber;
+	@Min(1900)
+	@Max(2027)
+	private int year;
+	@Min(0)
+	private int price;
 	
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "owner")

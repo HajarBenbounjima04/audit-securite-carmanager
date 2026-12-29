@@ -62,7 +62,7 @@ function App() {
                 <h1 className="page-title">Gestion de véhicules</h1>
                 <p className="page-subtitle">Bienvenue, {username}. Gérez votre flotte de véhicules ci-dessous.</p>
                 {isAdmin && <AddCar onAdded={() => setRefreshTrigger(t => t + 1)} />}
-                <CarList refreshTrigger={refreshTrigger} />
+                <CarList refreshTrigger={refreshTrigger} isAdmin={isAdmin} />
               </>
             )}
 

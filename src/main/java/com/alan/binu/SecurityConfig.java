@@ -28,9 +28,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 	protected void configure(HttpSecurity http) throws Exception {
 		http.csrf().disable().cors().and().authorizeRequests()
 			.antMatchers(HttpMethod.POST, "/login").permitAll()
-			// Lecture : accessible à tout utilisateur authentifié (USER ou ADMIN)
 			.antMatchers(HttpMethod.GET, "/api/**").authenticated()
-			// Écriture (création/modification/suppression) : réservée à ADMIN
 			.antMatchers(HttpMethod.POST, "/api/**").hasRole("ADMIN")
 			.antMatchers(HttpMethod.PUT, "/api/**").hasRole("ADMIN")
 			.antMatchers(HttpMethod.PATCH, "/api/**").hasRole("ADMIN")
